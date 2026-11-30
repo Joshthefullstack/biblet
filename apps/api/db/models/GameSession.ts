@@ -27,6 +27,7 @@ import { IGameSession } from "./interfacfes/IGameSession";
 import { GameStatus, IGameSettings, ISnapShotQuestion } from "../../enums";
 import Host from "./Host";
 import QuestionSet from "./QuestionSet";
+import Player from "./Player";
 
 class GameSession
   extends Model<
@@ -60,6 +61,7 @@ class GameSession
   declare static readonly associations: {
     host: Association<GameSession, Host>;
     questionSet: Association<GameSession, QuestionSet>;
+    player: Association<GameSession, Player>;
   };
 
   static associate(models: Models) {
@@ -75,6 +77,16 @@ class GameSession
       foreignKey: "questionSetId",
       onDelete: "SET NULL",
       onUpdate: "CASCADE",
+    });
+
+    GameSession.hasMany(models.Player, {
+      as: "player",
+      foreignKey: "gameSessionId",
+    });
+
+    GameSession.hasMany(models.PlayerAnswer, {
+      as: "playerAnswer",
+      foreignKey: "gameSessionId",
     });
   }
 }
@@ -140,3 +152,6 @@ pushModelCallback(() => GameSession.associate(getTypedModels(connection)));
 
 export default GameSession;
 export type IGameSessionAttribute = Attributes<GameSession>;
+
+
+// is question id a fk, and what is the correct datattype for answer given

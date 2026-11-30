@@ -35,3 +35,23 @@ export interface IGameSettings {
   tieWindowMs: number;
   tieRankRule: 'skip' | 'dense'
 }
+
+
+export const QUESTION_TYPES = [
+  'multiple_choice',
+  'true_false',
+  'multiple_select',
+  'put_in_order',
+  'match_pairs',
+  'complete_verse',
+] as const;
+
+export type QuestionModel = (typeof QUESTION_TYPES)[number];
+
+
+export type IAnswerGiven =
+  | { type: 'multiple_choice'; selectedIndex: number }
+  | { type: 'true_false'; selected: boolean }
+  | { type: 'multiple_select'; selectedIndexes: number[] }
+  | { type: 'put_in_order'; order: number[] }
+  | { type: 'match_pairs'; matches: { left: number; right: number }[] };

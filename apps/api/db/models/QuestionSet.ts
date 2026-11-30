@@ -27,9 +27,12 @@ import { IQuestionSet } from "./interfacfes/IQuestionSet";
 import Host from "./Host";
 import GameSession from "./GameSession";
 
-
-
-class QuestionSet extends Model<InferAttributes<QuestionSet>, InferCreationAttributes<QuestionSet>> implements IQuestionSet
+class QuestionSet
+  extends Model<
+    InferAttributes<QuestionSet>,
+    InferCreationAttributes<QuestionSet>
+  >
+  implements IQuestionSet
 {
   declare id: string;
   declare hostId: string;
@@ -39,18 +42,15 @@ class QuestionSet extends Model<InferAttributes<QuestionSet>, InferCreationAttri
   declare updatedAt: CreationOptional<Date>;
   declare deletedAt: CreationOptional<Date>;
 
-    declare getHost: BelongsToGetAssociationMixin<Host>;
-    declare setHost: BelongsToSetAssociationMixin<Host, string>;
-    declare createHost: BelongsToCreateAssociationMixin<Host>;
-    declare host?: NonAttribute<Host>;
+  declare getHost: BelongsToGetAssociationMixin<Host>;
+  declare setHost: BelongsToSetAssociationMixin<Host, string>;
+  declare createHost: BelongsToCreateAssociationMixin<Host>;
+  declare host?: NonAttribute<Host>;
 
-   declare getGameSession: HasManyGetAssociationsMixin<GameSession>;
+  declare getGameSession: HasManyGetAssociationsMixin<GameSession>;
   declare addGameSession: HasManyAddAssociationMixin<GameSession, string>;
   declare setGameSession: HasManySetAssociationsMixin<GameSession, string>;
-  declare removeGameSession: HasManyRemoveAssociationMixin<
-    GameSession,
-    string
-  >;
+  declare removeGameSession: HasManyRemoveAssociationMixin<GameSession, string>;
   declare hasGameSession: HasManyHasAssociationMixin<GameSession, string>;
   declare countGameSession: HasManyCountAssociationsMixin;
   declare createGameSession: HasManyCreateAssociationMixin<GameSession>;
@@ -61,22 +61,23 @@ class QuestionSet extends Model<InferAttributes<QuestionSet>, InferCreationAttri
 
   static associate(models: Models) {
     QuestionSet.belongsTo(models.Host, {
-      as: 'host',
-      foreignKey: 'hostId',
-      onDelete: 'CASCADE',
-      onUpdate: 'CASCADE',
+      as: "host",
+      foreignKey: "hostId",
+      onDelete: "CASCADE",
+      onUpdate: "CASCADE",
     });
 
     QuestionSet.hasMany(models.GameSession, {
-  as: 'gameSessions',
-  foreignKey: 'questionSetId',
-});
+      as: "gameSessions",
+      foreignKey: "questionSetId",
+    });
+
+    QuestionSet.hasMany(models.Question, {
+      as: "questions",
+      foreignKey: "questionSetId",
+    });
   }
-
-
 }
-
-
 
 QuestionSet.init(
   {
@@ -113,19 +114,13 @@ QuestionSet.init(
   },
   {
     sequelize: connection,
-    modelName: "GameSession",
+    modelName: "QuestionSet",
     timestamps: true,
     paranoid: true,
   },
 );
 
-
-
-
 pushModelCallback(() => QuestionSet.associate(getTypedModels(connection)));
 
 export default QuestionSet;
 export type IQuestionSetAttribute = Attributes<QuestionSet>;
-
-
-
