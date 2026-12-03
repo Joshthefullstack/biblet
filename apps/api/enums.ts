@@ -25,7 +25,8 @@ export type ISnapShotQuestion = IQuestionBase & (
     type: 'match_pairs'; payload: {
       pairs: { left: string; right: string }[]
     }
-  }
+  } | 
+  { type: 'put_in_order'; payload: { items: string[] } }
 );
 
 export interface IGameSettings {
@@ -43,10 +44,16 @@ export const QUESTION_TYPES = [
   'multiple_select',
   'put_in_order',
   'match_pairs',
-  'complete_verse',
 ] as const;
 
 export type QuestionModel = (typeof QUESTION_TYPES)[number];
+
+export type QuestionPayload =
+  | { options: string[]; correctIndex: number }          // multiple_choice
+  | { correct: boolean }                                 // true_false
+  | { options: string[]; correctIndexes: number[] }      // multiple_select
+  | { items: string[] }                                  // put_in_order
+  | { pairs: { left: string; right: string }[] }         // match_pairs
 
 
 export type IAnswerGiven =

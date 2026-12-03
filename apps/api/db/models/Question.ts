@@ -1,76 +1,60 @@
 import {
-  CreationOptional,
-  HasManyAddAssociationMixin,
-  HasManyGetAssociationsMixin,
-  HasManyRemoveAssociationMixin,
-  HasManySetAssociationsMixin,
-  InferAttributes,
-  InferCreationAttributes,
-  Model,
-  DataTypes,
-  Attributes,
   Association,
-  HasManyHasAssociationMixin,
-  HasManyCountAssociationsMixin,
-  HasManyCreateAssociationMixin,
+  Attributes,
+  BelongsToCreateAssociationMixin,
   BelongsToGetAssociationMixin,
   BelongsToSetAssociationMixin,
-  BelongsToCreateAssociationMixin,
-  NonAttribute,
+  CreationOptional,
+  DataTypes,
+  InferAttributes,
+  InferCreationAttributes,
   literal,
+  Model,
+  NonAttribute,
 } from "sequelize";
+import { QUESTION_TYPES, QuestionModel, QuestionPayload, QuestionType } from "../../enums";
 import connection from "../sequelize";
-import { connect } from "node:http2";
+import Host from "./Host";
+import { IQuestion } from "./interfaces/IQuestion";
 import { pushModelCallback } from "./modelCallback";
 import { getTypedModels, Models } from "./modelHelpers";
-import { GameStatus, IGameSettings, ISnapShotQuestion, QuestionModel, QuestionType } from "../../enums";
-import { IQuestion } from "./interfacfes/IQuestion";
 import QuestionSet from "./QuestionSet";
-import Host from "./Host";
-
 
 class Question
-  extends Model<
-    InferAttributes<Question>,
-    InferCreationAttributes<Question>
-  >
+  extends Model<InferAttributes<Question>, InferCreationAttributes<Question>>
   implements IQuestion
-  {
-    declare id: string;
-    declare questionSetId: string;
-    declare postition: number;
-    declare type: QuestionType;
-    declare prompt: string;
-    declare payload: QuestionModel;
-    declare timeLimitSeconds: number;
-    declare explanation: CreationOptional<string>;
-    declare createdAt: Date;
-    declare updatedAt: CreationOptional<Date>;
+{
+  declare id: string;
+  declare questionSetId: string;
+  declare position: number;
+  declare type: QuestionType;
+  declare prompt: string;
+  declare payload: QuestionPayload;
+  declare timeLimitSeconds: number;
+  declare explanation: CreationOptional<string>;
+  declare createdAt: Date;
+  declare updatedAt: CreationOptional<Date>;
 
-      declare getQuestionSet: BelongsToGetAssociationMixin<QuestionSet>;
+  declare getQuestionSet: BelongsToGetAssociationMixin<QuestionSet>;
   declare setQuestionSet: BelongsToSetAssociationMixin<QuestionSet, string>;
   declare createQuestionSet: BelongsToCreateAssociationMixin<QuestionSet>;
   declare questionSet?: NonAttribute<QuestionSet>;
 
-    declare static readonly associations: {
+  declare static readonly associations: {
     host: Association<Question, Host>;
   };
 
-    static associate(models: Models) {
+  static associate(models: Models) {
     Question.belongsTo(models.QuestionSet, {
       as: "questionSet",
       foreignKey: "questionSetId",
       onDelete: "CASCADE",
       onUpdate: "CASCADE",
     });
-
   }
+}
 
-  }
-
-
-
-  Question.init(
+Question.init(
   {
     id: {
       allowNull: false,
@@ -82,13 +66,13 @@ class Question
       allowNull: false,
       type: DataTypes.UUID,
     },
-    postition: {
+    position: {
       allowNull: false,
-      type: DataTypes.NUMBER,
+      type: DataTypes.INTEGER,
     },
     type: {
       allowNull: false,
-      type: DataTypes.JSONB,
+      type: DataTypes.ENUM(...QUESTION_TYPES),
     },
     prompt: {
       allowNull: false,
@@ -100,10 +84,10 @@ class Question
     },
     timeLimitSeconds: {
       allowNull: false,
-      type: DataTypes.NUMBER,
+      type: DataTypes.INTEGER,
     },
     explanation: {
-      allowNull: false,
+      allowNull: true,
       type: DataTypes.STRING,
     },
     createdAt: {
@@ -119,7 +103,6 @@ class Question
     sequelize: connection,
     modelName: "Question",
     timestamps: true,
-    paranoid: true,
   },
 );
 

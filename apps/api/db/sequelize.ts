@@ -1,6 +1,6 @@
 import { Options, Sequelize } from 'sequelize';
 import dotenv from 'dotenv';
-import * as dbConfig from '../db/config';
+import * as dbConfig from './config.js';
 
 
 dotenv.config();

@@ -1,8 +1,8 @@
 export interface IHost {
   id: string;
   email: string;
-  password_hash: string;
-  display_name: null | string;
+  passwordHash: string;
+  displayName: null | string;
   createdAt: Date;
   updatedAt: Date;
 }

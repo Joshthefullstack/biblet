@@ -1,0 +1,17 @@
+// @ts-nocheck
+
+require('ts-node/register');
+// Import the path module to work with file paths
+const path = require('path');
+require('dotenv').config();
+// Export an object with configuration options for Sequelize CLI
+module.exports = {
+  // Configuration file path for Sequelize
+  // Path to the directory where models are stored
+  config: path.resolve('db', 'config.cjs'),
+  'models-path': path.resolve('db', 'models'),
+  // seeders
+  'seeders-path': path.resolve('db', 'seeders'),
+  // Set the path to the directory to store migrations
+  'migrations-path': path.resolve('db', 'migrations'),
+};

@@ -1,33 +1,25 @@
 import {
-  CreationOptional,
-  HasManyAddAssociationMixin,
-  HasManyGetAssociationsMixin,
-  HasManyRemoveAssociationMixin,
-  HasManySetAssociationsMixin,
-  InferAttributes,
-  InferCreationAttributes,
-  Model,
-  DataTypes,
-  Attributes,
   Association,
-  HasManyHasAssociationMixin,
-  HasManyCountAssociationsMixin,
-  HasManyCreateAssociationMixin,
+  Attributes,
+  BelongsToCreateAssociationMixin,
   BelongsToGetAssociationMixin,
   BelongsToSetAssociationMixin,
-  BelongsToCreateAssociationMixin,
-  NonAttribute,
+  CreationOptional,
+  DataTypes,
+  InferAttributes,
+  InferCreationAttributes,
   literal,
+  Model,
+  NonAttribute,
 } from "sequelize";
+import { GameStatus, IGameSettings, ISnapShotQuestion } from "../../enums";
 import connection from "../sequelize";
-import { connect } from "node:http2";
+import Host from "./Host";
+import { IGameSession } from "./interfaces/IGameSession";
 import { pushModelCallback } from "./modelCallback";
 import { getTypedModels, Models } from "./modelHelpers";
-import { IGameSession } from "./interfacfes/IGameSession";
-import { GameStatus, IGameSettings, ISnapShotQuestion } from "../../enums";
-import Host from "./Host";
-import QuestionSet from "./QuestionSet";
 import Player from "./Player";
+import QuestionSet from "./QuestionSet";
 
 class GameSession
   extends Model<
@@ -144,7 +136,6 @@ GameSession.init(
     sequelize: connection,
     modelName: "GameSession",
     timestamps: true,
-    paranoid: true,
   },
 );
 
@@ -152,6 +143,5 @@ pushModelCallback(() => GameSession.associate(getTypedModels(connection)));
 
 export default GameSession;
 export type IGameSessionAttribute = Attributes<GameSession>;
-
 
 // is question id a fk, and what is the correct datattype for answer given

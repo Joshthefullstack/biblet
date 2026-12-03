@@ -1,31 +1,30 @@
 import {
+  Association,
+  Attributes,
+  BelongsToCreateAssociationMixin,
+  BelongsToGetAssociationMixin,
+  BelongsToSetAssociationMixin,
   CreationOptional,
+  DataTypes,
   HasManyAddAssociationMixin,
+  HasManyCountAssociationsMixin,
+  HasManyCreateAssociationMixin,
   HasManyGetAssociationsMixin,
+  HasManyHasAssociationMixin,
   HasManyRemoveAssociationMixin,
   HasManySetAssociationsMixin,
   InferAttributes,
   InferCreationAttributes,
-  Model,
-  DataTypes,
-  Attributes,
-  Association,
-  HasManyHasAssociationMixin,
-  HasManyCountAssociationsMixin,
-  HasManyCreateAssociationMixin,
-  BelongsToGetAssociationMixin,
-  BelongsToSetAssociationMixin,
-  BelongsToCreateAssociationMixin,
-  NonAttribute,
   literal,
+  Model,
+  NonAttribute,
 } from "sequelize";
 import connection from "../sequelize";
-import { connect } from "node:http2";
+import GameSession from "./GameSession";
+import Host from "./Host";
+import { IQuestionSet } from "./interfaces/IQuestionSet";
 import { pushModelCallback } from "./modelCallback";
 import { getTypedModels, Models } from "./modelHelpers";
-import { IQuestionSet } from "./interfacfes/IQuestionSet";
-import Host from "./Host";
-import GameSession from "./GameSession";
 
 class QuestionSet
   extends Model<

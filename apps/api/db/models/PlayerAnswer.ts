@@ -1,32 +1,23 @@
 import {
-  CreationOptional,
-  HasManyAddAssociationMixin,
-  HasManyGetAssociationsMixin,
-  HasManyRemoveAssociationMixin,
-  HasManySetAssociationsMixin,
-  InferAttributes,
-  InferCreationAttributes,
-  Model,
-  DataTypes,
-  Attributes,
   Association,
-  HasManyHasAssociationMixin,
-  HasManyCountAssociationsMixin,
-  HasManyCreateAssociationMixin,
+  Attributes,
+  BelongsToCreateAssociationMixin,
   BelongsToGetAssociationMixin,
   BelongsToSetAssociationMixin,
-  BelongsToCreateAssociationMixin,
-  NonAttribute,
+  DataTypes,
+  InferAttributes,
+  InferCreationAttributes,
   literal,
+  Model,
+  NonAttribute,
 } from "sequelize";
+import { IAnswerGiven } from "../../enums";
 import connection from "../sequelize";
-import { connect } from "node:http2";
+import GameSession from "./GameSession";
+import { IPlayerAnswer } from "./interfaces/IPlayerAnswers";
 import { pushModelCallback } from "./modelCallback";
 import { getTypedModels, Models } from "./modelHelpers";
-import { IPlayerAnswer } from "./interfacfes/IPlayerAnswers";
-import GameSession from "./GameSession";
 import Player from "./Player";
-import { IAnswerGiven } from "../../enums";
 
 class PlayerAnswer
   extends Model<
@@ -52,7 +43,7 @@ class PlayerAnswer
   declare createGameSession: BelongsToCreateAssociationMixin<GameSession>;
   declare gameSession?: NonAttribute<GameSession>;
 
-   declare getPlayer: BelongsToGetAssociationMixin<Player>;
+  declare getPlayer: BelongsToGetAssociationMixin<Player>;
   declare setPlayer: BelongsToSetAssociationMixin<Player, string>;
   declare createPlayer: BelongsToCreateAssociationMixin<Player>;
   declare player?: NonAttribute<Player>;
@@ -70,9 +61,9 @@ class PlayerAnswer
       onUpdate: "CASCADE",
     });
 
-     PlayerAnswer.belongsTo(models.Player, {
-      as: "gameSession",
-      foreignKey: "gameSessionId",
+    PlayerAnswer.belongsTo(models.Player, {
+      as: "player",
+      foreignKey: "playerId",
       onDelete: "CASCADE",
       onUpdate: "CASCADE",
     });
@@ -97,11 +88,11 @@ PlayerAnswer.init(
     },
     questionIndex: {
       allowNull: false,
-      type: DataTypes.NUMBER,
+      type: DataTypes.INTEGER,
     },
     questionId: {
       allowNull: true,
-      type: DataTypes.NUMBER,
+      type: DataTypes.UUID,
     },
     answerGiven: {
       allowNull: false,
@@ -111,17 +102,17 @@ PlayerAnswer.init(
       allowNull: false,
       type: DataTypes.BOOLEAN,
     },
-     responseTime: {
+    responseTime: {
       allowNull: false,
-      type: DataTypes.NUMBER,
+      type: DataTypes.INTEGER,
     },
-     rankAmongCorrect: {
+    rankAmongCorrect: {
       allowNull: true,
-      type: DataTypes.NUMBER,
+      type: DataTypes.INTEGER,
     },
     pointAwarded: {
       allowNull: false,
-      type: DataTypes.NUMBER,
+      type: DataTypes.INTEGER,
     },
     createdAt: {
       allowNull: true,
@@ -132,7 +123,6 @@ PlayerAnswer.init(
     sequelize: connection,
     modelName: "PlayerAnswer",
     timestamps: true,
-    paranoid: true,
   },
 );
 

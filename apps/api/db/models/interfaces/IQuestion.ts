@@ -1,12 +1,12 @@
-import { QuestionModel, QuestionType } from "../../../enums";
+import { QuestionModel, QuestionPayload, QuestionType } from "../../../enums";
 
 export interface IQuestion {
   id: string;
   questionSetId: string;
-  postition: number;
+  position: number;
   type: QuestionType;
   prompt: string;
-  payload: QuestionModel;
+  payload: QuestionPayload;
   timeLimitSeconds: number;
   explanation: string;
   createdAt: Date;

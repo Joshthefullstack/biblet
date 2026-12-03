@@ -1,30 +1,22 @@
 import {
-  CreationOptional,
-  HasManyAddAssociationMixin,
-  HasManyGetAssociationsMixin,
-  HasManyRemoveAssociationMixin,
-  HasManySetAssociationsMixin,
-  InferAttributes,
-  InferCreationAttributes,
-  Model,
-  DataTypes,
-  Attributes,
   Association,
-  HasManyHasAssociationMixin,
-  HasManyCountAssociationsMixin,
-  HasManyCreateAssociationMixin,
+  Attributes,
+  BelongsToCreateAssociationMixin,
   BelongsToGetAssociationMixin,
   BelongsToSetAssociationMixin,
-  BelongsToCreateAssociationMixin,
-  NonAttribute,
+  CreationOptional,
+  DataTypes,
+  InferAttributes,
+  InferCreationAttributes,
   literal,
+  Model,
+  NonAttribute,
 } from "sequelize";
 import connection from "../sequelize";
-import { connect } from "node:http2";
+import GameSession from "./GameSession";
+import { IPlayer } from "./interfaces/IPlayer";
 import { pushModelCallback } from "./modelCallback";
 import { getTypedModels, Models } from "./modelHelpers";
-import { IPlayer } from "./interfacfes/IPlayer";
-import GameSession from "./GameSession";
 import PlayerAnswer from "./PlayerAnswer";
 
 class Player
@@ -44,7 +36,7 @@ class Player
   declare createGameSession: BelongsToCreateAssociationMixin<GameSession>;
   declare gameSession?: NonAttribute<GameSession>;
 
-    declare static readonly associations: {
+  declare static readonly associations: {
     gameSession: Association<GameSession, Player>;
     playerAnswer: Association<PlayerAnswer, Player>;
   };
@@ -57,11 +49,10 @@ class Player
       onUpdate: "CASCADE",
     });
 
-     Player.hasMany(models.PlayerAnswer, {
-      as: "player",
+    Player.hasMany(models.PlayerAnswer, {
+      as: "answers",
       foreignKey: "playerId",
     });
-
   }
 }
 
@@ -86,26 +77,24 @@ Player.init(
       type: DataTypes.STRING,
     },
     finalScore: {
-      allowNull: true,
-      type: DataTypes.NUMBER,
+      allowNull: false,
+      type: DataTypes.INTEGER,
     },
     finalRank: {
-      allowNull: true,
-      type: DataTypes.NUMBER,
+      allowNull: false,
+      type: DataTypes.INTEGER,
     },
     joinedAt: {
       allowNull: true,
       type: DataTypes.DATE,
-    }
+    },
   },
   {
     sequelize: connection,
     modelName: "Player",
     timestamps: true,
-    paranoid: true,
   },
 );
-
 
 pushModelCallback(() => Player.associate(getTypedModels(connection)));
 

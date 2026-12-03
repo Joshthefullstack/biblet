@@ -27,11 +27,13 @@ app.use(express.json());
 app.use(morgan('dev'));
 
 
-app.use(errorHandler);
+
 
 app.use((req: Request, res: Response) => {
   errorResponse(res, status.notfound, 'API Routes not found');
 });
+
+app.use(errorHandler);
 
 
 export default app;

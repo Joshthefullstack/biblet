@@ -1,25 +1,25 @@
 import {
+  Association,
+  Attributes,
   CreationOptional,
+  DataTypes,
   HasManyAddAssociationMixin,
+  HasManyCountAssociationsMixin,
+  HasManyCreateAssociationMixin,
   HasManyGetAssociationsMixin,
+  HasManyHasAssociationMixin,
   HasManyRemoveAssociationMixin,
   HasManySetAssociationsMixin,
   InferAttributes,
   InferCreationAttributes,
-  Model,
-  DataTypes,
-  Attributes,
-  Association,
-  HasManyHasAssociationMixin,
-  HasManyCountAssociationsMixin,
-  HasManyCreateAssociationMixin,
   literal,
+  Model,
 } from "sequelize";
 import connection from "../sequelize";
+import GameSession from "./GameSession";
+import { IHost } from "./interfaces/IHost";
 import { pushModelCallback } from "./modelCallback";
 import { getTypedModels, Models } from "./modelHelpers";
-import { IHost } from "./interfacfes/IHost";
-import  GameSession  from './GameSession';
 import QuestionSet from "./QuestionSet";
 
 class Host
@@ -28,31 +28,23 @@ class Host
 {
   declare id: string;
   declare email: string;
-  declare password_hash: string;
-  declare display_name: CreationOptional<string>;
+  declare passwordHash: string;
+  declare displayName: CreationOptional<string>;
   declare createdAt: Date;
   declare updatedAt: Date;
 
   declare getGameSession: HasManyGetAssociationsMixin<GameSession>;
   declare addGameSession: HasManyAddAssociationMixin<GameSession, string>;
   declare setGameSession: HasManySetAssociationsMixin<GameSession, string>;
-  declare removeGameSession: HasManyRemoveAssociationMixin<
-    GameSession,
-    string
-  >;
+  declare removeGameSession: HasManyRemoveAssociationMixin<GameSession, string>;
   declare hasGameSession: HasManyHasAssociationMixin<GameSession, string>;
   declare countGameSession: HasManyCountAssociationsMixin;
   declare createGameSession: HasManyCreateAssociationMixin<GameSession>;
 
-
-
-   declare getQuestionSet: HasManyGetAssociationsMixin<QuestionSet>;
+  declare getQuestionSet: HasManyGetAssociationsMixin<QuestionSet>;
   declare addQuestionSet: HasManyAddAssociationMixin<QuestionSet, string>;
   declare setQuestionSet: HasManySetAssociationsMixin<QuestionSet, string>;
-  declare removeQuestionSet: HasManyRemoveAssociationMixin<
-    QuestionSet,
-    string
-  >;
+  declare removeQuestionSet: HasManyRemoveAssociationMixin<QuestionSet, string>;
   declare countQuestionSet: HasManyCountAssociationsMixin;
   declare createQuestionSet: HasManyCreateAssociationMixin<GameSession>;
 
@@ -63,16 +55,15 @@ class Host
 
   static associate(models: Models) {
     Host.hasMany(models.GameSession, {
-      as: 'gameSessions',
-      foreignKey: 'hostId',
-      constraints: false,
+      as: "gameSessions",
+      foreignKey: "hostId",
+      constraints: true,
     });
     Host.hasMany(models.QuestionSet, {
-      as: 'questionSets',
-      foreignKey: 'hostId',
-      constraints: false
-    }
-  )
+      as: "questionSets",
+      foreignKey: "hostId",
+      constraints: true,
+    });
   }
 }
 
@@ -88,11 +79,11 @@ Host.init(
       type: DataTypes.STRING,
       allowNull: false,
     },
-    password_hash: {
+    passwordHash: {
       type: DataTypes.STRING,
       allowNull: false,
     },
-    display_name: {
+    displayName: {
       type: DataTypes.STRING,
       allowNull: false,
     },
